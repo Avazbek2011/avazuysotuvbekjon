@@ -1,0 +1,1234 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Avaz UyBozor - Dunyodagi Eng Zur Uy Sotuv Platformasi</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --success: #27ae60;
+            --warning: #f39c12;
+            --gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            background: var(--gradient);
+            color: white;
+            padding: 15px 0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+        
+        .logo i {
+            color: #f1c40f;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            padding: 8px 15px;
+            border-radius: 20px;
+        }
+        
+        nav a:hover, nav a.active {
+            background: rgba(255,255,255,0.2);
+        }
+        
+        .auth-buttons {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .btn-primary {
+            background: var(--secondary);
+            color: white;
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 2px solid white;
+            color: white;
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: url('https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80') no-repeat center center/cover;
+            height: 500px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            color: white;
+            text-align: center;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+        }
+        
+        .hero-content {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+        }
+        
+        /* Search Section */
+        .search-section {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.1);
+            margin: -50px auto 50px;
+            position: relative;
+            max-width: 1000px;
+        }
+        
+        .search-form {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+        
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .form-group label {
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--dark);
+        }
+        
+        .form-group input, .form-group select {
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+        
+        .search-btn {
+            align-self: flex-end;
+            background: var(--accent);
+            color: white;
+            padding: 12px 25px;
+        }
+        
+        /* Section Titles */
+        .section-title {
+            text-align: center;
+            margin: 50px 0 30px;
+            position: relative;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            display: inline-block;
+            padding-bottom: 10px;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--secondary);
+            border-radius: 2px;
+        }
+        
+        /* Properties Grid */
+        .properties-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        
+        .property-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+        }
+        
+        .property-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+        
+        .property-img {
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .property-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .property-card:hover .property-img img {
+            transform: scale(1.1);
+        }
+        
+        .property-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: var(--accent);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+        
+        .property-content {
+            padding: 20px;
+        }
+        
+        .property-price {
+            color: var(--accent);
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        
+        .property-title {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+        
+        .property-location {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #777;
+            margin-bottom: 15px;
+        }
+        
+        .property-features {
+            display: flex;
+            justify-content: space-between;
+            border-top: 1px solid #eee;
+            padding-top: 15px;
+            margin-top: 15px;
+        }
+        
+        .feature {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .feature i {
+            color: var(--secondary);
+            font-size: 1.2rem;
+        }
+        
+        /* Features Section */
+        .features {
+            background: var(--gradient);
+            color: white;
+            padding: 80px 0;
+            margin: 50px 0;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .feature-box {
+            text-align: center;
+            padding: 30px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+        
+        .feature-box:hover {
+            transform: translateY(-10px);
+            background: rgba(255,255,255,0.2);
+        }
+        
+        .feature-box i {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: #f1c40f;
+        }
+        
+        .feature-box h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+        
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content {
+            background: white;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 500px;
+            overflow: hidden;
+            position: relative;
+            animation: modalOpen 0.4s ease;
+        }
+        
+        @keyframes modalOpen {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        
+        .modal-header {
+            background: var(--gradient);
+            color: white;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .modal-header h2 {
+            font-size: 1.8rem;
+        }
+        
+        .close-modal {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        .modal-body {
+            padding: 30px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+        
+        .modal-footer {
+            padding: 20px;
+            text-align: center;
+            border-top: 1px solid #eee;
+        }
+        
+        .switch-form {
+            color: var(--secondary);
+            cursor: pointer;
+            font-weight: 500;
+        }
+        
+        /* User Dashboard */
+        .dashboard {
+            display: none;
+            padding: 30px 0;
+        }
+        
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .user-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        
+        .dashboard-content {
+            display: grid;
+            grid-template-columns: 1fr 3fr;
+            gap: 30px;
+        }
+        
+        .dashboard-nav {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .dashboard-nav ul {
+            list-style: none;
+        }
+        
+        .dashboard-nav li {
+            margin-bottom: 15px;
+        }
+        
+        .dashboard-nav a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 15px;
+            border-radius: 8px;
+            color: #555;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .dashboard-nav a:hover, .dashboard-nav a.active {
+            background: var(--secondary);
+            color: white;
+        }
+        
+        .dashboard-main {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .dashboard-section {
+            display: none;
+        }
+        
+        .dashboard-section.active {
+            display: block;
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 50px 0 20px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: var(--secondary);
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-column ul li a {
+            color: #bbb;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .footer-column ul li a:hover {
+            color: white;
+            padding-left: 5px;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            color: white;
+            transition: all 0.3s ease;
+        }
+        
+        .social-links a:hover {
+            background: var(--secondary);
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: #bbb;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .dashboard-content {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <i class="fas fa-home"></i>
+                <span>UyBozor</span>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#" class="active">Bosh sahifa</a></li>
+                    <li><a href="#">Uylar</a></li>
+                    <li><a href="#">Agentlar</a></li>
+                    <li><a href="#">Xizmatlar</a></li>
+                    <li><a href="#">Kontakt</a></li>
+                </ul>
+            </nav>
+            <div class="auth-buttons">
+                <button class="btn btn-outline" id="loginBtn">
+                    <i class="fas fa-sign-in-alt"></i> Kirish
+                </button>
+                <button class="btn btn-primary" id="registerBtn">
+                    <i class="fas fa-user-plus"></i> Ro'yxatdan o'tish
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Dunyodagi Eng Zur Uylarni Toping</h1>
+            <p>Biz bilan orzuingizdagi uyga ega bo'ling. 1000+ uy, 500+ agent, 1 platforma</p>
+            <button class="btn btn-primary" style="font-size: 1.1rem; padding: 12px 30px;">
+                <i class="fas fa-search"></i> Qidiruvni boshlash
+            </button>
+        </div>
+    </section>
+
+    <!-- Search Section -->
+    <section class="container">
+        <div class="search-section">
+            <form class="search-form">
+                <div class="form-group">
+                    <label for="location">Manzil</label>
+                    <input type="text" id="location" placeholder="Shahar yoki tuman">
+                </div>
+                <div class="form-group">
+                    <label for="property-type">Uy turi</label>
+                    <select id="property-type">
+                        <option>Barchasi</option>
+                        <option>Hovli</option>
+                        <option>Kvartira</option>
+                        <option>Yangi qurilish</option>
+                        <option>Dala hovli</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="price-range">Narx (USD)</label>
+                    <select id="price-range">
+                        <option>Barchasi</option>
+                        <option>0 - 50,000</option>
+                        <option>50,000 - 100,000</option>
+                        <option>100,000 - 200,000</option>
+                        <option>200,000+</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="bedrooms">Xonalar soni</label>
+                    <select id="bedrooms">
+                        <option>Barchasi</option>
+                        <option>1+</option>
+                        <option>2+</option>
+                        <option>3+</option>
+                        <option>4+</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <button type="button" class="btn search-btn">
+                        <i class="fas fa-search"></i> Qidirish
+                    </button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Featured Properties -->
+    <section class="container">
+        <div class="section-title">
+            <h2>Mavjud Uylar</h2>
+        </div>
+        <div class="properties-grid" id="propertiesContainer">
+            <!-- Properties will be loaded here by JavaScript -->
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <div class="section-title">
+                <h2 style="color: white;">Bizning Afzalliklarimiz</h2>
+            </div>
+            <div class="features-grid">
+                <div class="feature-box">
+                    <i class="fas fa-search-dollar"></i>
+                    <h3>Eng Yaxshi Narxlar</h3>
+                    <p>Bozor narxlaridan 10% arzon narxlarda takliflar</p>
+                </div>
+                <div class="feature-box">
+                    <i class="fas fa-shield-alt"></i>
+                    <h3>Xavfsizlik Kafolati</h3>
+                    <p>Barcha shartnomalar yuridik tekshiruvdan o'tadi</p>
+                </div>
+                <div class="feature-box">
+                    <i class="fas fa-headset"></i>
+                    <h3>24/7 Qo'llab-quvvatlash</h3>
+                    <p>Har doim sizga yordam berishga taymiz</p>
+                </div>
+                <div class="feature-box">
+                    <i class="fas fa-globe"></i>
+                    <h3>Global Tarmoq</h3>
+                    <p>Butun dunyodan uy sotib olish imkoniyati</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- User Dashboard -->
+    <section class="container dashboard" id="dashboard">
+        <div class="dashboard-header">
+            <div class="user-info">
+                <div class="user-avatar" id="userAvatar">U</div>
+                <div>
+                    <h2 id="userName">Foydalanuvchi</h2>
+                    <p id="userEmail">foydalanuvchi@email.com</p>
+                </div>
+            </div>
+            <button class="btn btn-outline" id="logoutBtn">
+                <i class="fas fa-sign-out-alt"></i> Chiqish
+            </button>
+        </div>
+        <div class="dashboard-content">
+            <div class="dashboard-nav">
+                <ul>
+                    <li><a href="#" class="active" data-target="profile"><i class="fas fa-user"></i> Profil</a></li>
+                    <li><a href="#" data-target="properties"><i class="fas fa-home"></i> Mening Uylarim</a></li>
+                    <li><a href="#" data-target="favorites"><i class="fas fa-heart"></i> Saralanganlar</a></li>
+                    <li><a href="#" data-target="messages"><i class="fas fa-envelope"></i> Xabarlar</a></li>
+                    <li><a href="#" data-target="settings"><i class="fas fa-cog"></i> Sozlamalar</a></li>
+                </ul>
+            </div>
+            <div class="dashboard-main">
+                <div class="dashboard-section active" id="profile">
+                    <h2>Profil Ma'lumotlari</h2>
+                    <div class="form-group">
+                        <label for="profileName">Ism</label>
+                        <input type="text" id="profileName" class="form-control" value="Foydalanuvchi">
+                    </div>
+                    <div class="form-group">
+                        <label for="profileEmail">Email</label>
+                        <input type="email" id="profileEmail" class="form-control" value="foydalanuvchi@email.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="profilePhone">Telefon</label>
+                        <input type="tel" id="profilePhone" class="form-control" value="+998 90 123 45 67">
+                    </div>
+                    <button class="btn btn-primary">Ma'lumotlarni saqlash</button>
+                </div>
+                
+                <div class="dashboard-section" id="properties">
+                    <h2>Mening Uylarim</h2>
+                    <p>Siz hali hech qanday uy qo'shmagansiz.</p>
+                    <button class="btn btn-primary">Yangi uy qo'shish</button>
+                </div>
+                
+                <div class="dashboard-section" id="favorites">
+                    <h2>Saralanganlar</h2>
+                    <p>Siz hali hech qanday uy saralamagansiz.</p>
+                </div>
+                
+                <div class="dashboard-section" id="messages">
+                    <h2>Xabarlar</h2>
+                    <p>Sizda yangi xabarlar yo'q.</p>
+                </div>
+                
+                <div class="dashboard-section" id="settings">
+                    <h2>Sozlamalar</h2>
+                    <div class="form-group">
+                        <label>
+                            <input type="checkbox"> Email xabarlarini olish
+                        </label>
+                    </div>
+                    <div class="form-group">
+                        <label>
+                            <input type="checkbox"> SMS xabarlarini olish
+                        </label>
+                    </div>
+                    <div class="form-group">
+                        <label for="language">Til</label>
+                        <select id="language" class="form-control">
+                            <option>O'zbek</option>
+                            <option>Русский</option>
+                            <option>English</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Login Modal -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Kirish</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="loginEmail">Email</label>
+                        <input type="email" id="loginEmail" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword">Parol</label>
+                        <input type="password" id="loginPassword" class="form-control" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Kirish</button>
+                </form>
+                <div class="modal-footer">
+                    <p>Hisobingiz yo'qmi? <span class="switch-form" id="showRegister">Ro'yxatdan o'tish</span></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div class="modal" id="registerModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Ro'yxatdan o'tish</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="registerForm">
+                    <div class="form-group">
+                        <label for="registerName">Ism</label>
+                        <input type="text" id="registerName" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="registerEmail">Email</label>
+                        <input type="email" id="registerEmail" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="registerPhone">Telefon</label>
+                        <input type="tel" id="registerPhone" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="registerPassword">Parol</label>
+                        <input type="password" id="registerPassword" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="registerConfirmPassword">Parolni tasdiqlash</label>
+                        <input type="password" id="registerConfirmPassword" class="form-control" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Ro'yxatdan o'tish</button>
+                </form>
+                <div class="modal-footer">
+                    <p>Hisobingiz bormi? <span class="switch-form" id="showLogin">Kirish</span></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>UyBozor</h3>
+                    <p>Dunyodagi eng zur uy sotuv platformasi. 1000+ uy, 500+ agent, 1 platforma.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Havolalar</h3>
+                    <ul>
+                        <li><a href="#">Bosh sahifa</a></li>
+                        <li><a href="#">Uylar</a></li>
+                        <li><a href="#">Agentlar</a></li>
+                        <li><a href="#">Xizmatlar</a></li>
+                        <li><a href="#">Kontakt</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Xizmatlar</h3>
+                    <ul>
+                        <li><a href="#">Uy sotish</a></li>
+                        <li><a href="#">Uy ijaraga berish</a></li>
+                        <li><a href="#">Agent xizmatlari</a></li>
+                        <li><a href="#">Yuridik yordam</a></li>
+                        <li><a href="#">Baho baholash</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Bog'lanish</h3>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> Navoiy Viloyati</li>
+                        <li><i class="fas fa-phone"></i> +998 50 510 26 04</li>
+                        <li><i class="fas fa-envelope"></i> info@uybozor.uz</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 UyBozor. Normuhammadov Avazbek. Barcha huquqlar himoyalangan.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Sample property data
+        const properties = [
+            {
+                id: 1,
+                title: "Zamonaviy kvartira",
+                location: "Toshkent, Chilonzor",
+                price: 85000,
+                image: "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80",
+                type: "Kvartira",
+                bedrooms: 3,
+                bathrooms: 2,
+                area: 120
+            },
+            {
+                id: 2,
+                title: "Shahar markazidagi hovli",
+                location: "Toshkent, Yunusobod",
+                price: 150000,
+                image: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80",
+                type: "Hovli",
+                bedrooms: 5,
+                bathrooms: 3,
+                area: 300
+            },
+            {
+                id: 3,
+                title: "Dengiz qirg'oqda dala hovli",
+                location: "Chiroqchi, Qashqadaryo",
+                price: 75000,
+                image: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80",
+                type: "Dala hovli",
+                bedrooms: 4,
+                bathrooms: 2,
+                area: 500
+            },
+            {
+                id: 4,
+                title: "Yangi qurilish kvartirasi",
+                location: "Toshkent, Mirzo Ulug'bek",
+                price: 65000,
+                image: "https://images.unsplash.com/photo-1575517111839-3a3843ee7f5d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80",
+                type: "Yangi qurilish",
+                bedrooms: 2,
+                bathrooms: 1,
+                area: 85
+            },
+            {
+                id: 5,
+                title: "Lux kvartira",
+                location: "Toshkent, Shayxontohur",
+                price: 220000,
+                image: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1153&q=80",
+                type: "Kvartira",
+                bedrooms: 4,
+                bathrooms: 3,
+                area: 180
+            },
+            {
+                id: 6,
+                title: "Eski hovli",
+                location: "Samarqand, Registon",
+                price: 95000,
+                image: "https://images.unsplash.com/photo-1591474200742-8e512e6f98f8?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80",
+                type: "Hovli",
+                bedrooms: 6,
+                bathrooms: 4,
+                area: 400
+            }
+        ];
+
+        // DOM Elements
+        const loginBtn = document.getElementById('loginBtn');
+        const registerBtn = document.getElementById('registerBtn');
+        const logoutBtn = document.getElementById('logoutBtn');
+        const loginModal = document.getElementById('loginModal');
+        const registerModal = document.getElementById('registerModal');
+        const showRegister = document.getElementById('showRegister');
+        const showLogin = document.getElementById('showLogin');
+        const closeButtons = document.querySelectorAll('.close-modal');
+        const loginForm = document.getElementById('loginForm');
+        const registerForm = document.getElementById('registerForm');
+        const dashboard = document.getElementById('dashboard');
+        const propertiesContainer = document.getElementById('propertiesContainer');
+        const dashboardNavLinks = document.querySelectorAll('.dashboard-nav a');
+
+        // User data storage
+        let currentUser = null;
+        let users = JSON.parse(localStorage.getItem('users')) || [];
+
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', function() {
+            renderProperties();
+            checkUserStatus();
+        });
+
+        // Render properties
+        function renderProperties() {
+            propertiesContainer.innerHTML = '';
+            properties.forEach(property => {
+                const propertyElement = document.createElement('div');
+                propertyElement.className = 'property-card';
+                propertyElement.innerHTML = `
+                    <div class="property-img">
+                        <img src="${property.image}" alt="${property.title}">
+                        <div class="property-badge">${property.type}</div>
+                    </div>
+                    <div class="property-content">
+                        <div class="property-price">$${property.price.toLocaleString()}</div>
+                        <h3 class="property-title">${property.title}</h3>
+                        <div class="property-location">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>${property.location}</span>
+                        </div>
+                        <div class="property-features">
+                            <div class="feature">
+                                <i class="fas fa-bed"></i>
+                                <span>${property.bedrooms} xona</span>
+                            </div>
+                            <div class="feature">
+                                <i class="fas fa-bath"></i>
+                                <span>${property.bathrooms} hammom</span>
+                            </div>
+                            <div class="feature">
+                                <i class="fas fa-ruler-combined"></i>
+                                <span>${property.area} m²</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                propertiesContainer.appendChild(propertyElement);
+            });
+        }
+
+        // Check if user is logged in
+        function checkUserStatus() {
+            const user = JSON.parse(localStorage.getItem('currentUser'));
+            if (user) {
+                currentUser = user;
+                showDashboard();
+                updateUserInfo();
+            } else {
+                hideDashboard();
+            }
+        }
+
+        // Show dashboard
+        function showDashboard() {
+            document.querySelector('.auth-buttons').style.display = 'none';
+            dashboard.style.display = 'block';
+        }
+
+        // Hide dashboard
+        function hideDashboard() {
+            document.querySelector('.auth-buttons').style.display = 'flex';
+            dashboard.style.display = 'none';
+        }
+
+        // Update user info in dashboard
+        function updateUserInfo() {
+            document.getElementById('userName').textContent = currentUser.name;
+            document.getElementById('userEmail').textContent = currentUser.email;
+            document.getElementById('userAvatar').textContent = currentUser.name.charAt(0).toUpperCase();
+            document.getElementById('profileName').value = currentUser.name;
+            document.getElementById('profileEmail').value = currentUser.email;
+        }
+
+        // Event Listeners
+        loginBtn.addEventListener('click', () => {
+            loginModal.style.display = 'flex';
+        });
+
+        registerBtn.addEventListener('click', () => {
+            registerModal.style.display = 'flex';
+        });
+
+        logoutBtn.addEventListener('click', () => {
+            localStorage.removeItem('currentUser');
+            currentUser = null;
+            hideDashboard();
+            alert('Muvaffaqiyatli chiqildi!');
+        });
+
+        showRegister.addEventListener('click', () => {
+            loginModal.style.display = 'none';
+            registerModal.style.display = 'flex';
+        });
+
+        showLogin.addEventListener('click', () => {
+            registerModal.style.display = 'none';
+            loginModal.style.display = 'flex';
+        });
+
+        closeButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                loginModal.style.display = 'none';
+                registerModal.style.display = 'none';
+            });
+        });
+
+        window.addEventListener('click', (e) => {
+            if (e.target === loginModal) {
+                loginModal.style.display = 'none';
+            }
+            if (e.target === registerModal) {
+                registerModal.style.display = 'none';
+            }
+        });
+
+        loginForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            const user = users.find(u => u.email === email && u.password === password);
+            
+            if (user) {
+                currentUser = user;
+                localStorage.setItem('currentUser', JSON.stringify(user));
+                loginModal.style.display = 'none';
+                showDashboard();
+                updateUserInfo();
+                alert('Muvaffaqiyatli kirish!');
+            } else {
+                alert('Noto\'g\'ri email yoki parol!');
+            }
+        });
+
+        registerForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('registerName').value;
+            const email = document.getElementById('registerEmail').value;
+            const phone = document.getElementById('registerPhone').value;
+            const password = document.getElementById('registerPassword').value;
+            const confirmPassword = document.getElementById('registerConfirmPassword').value;
+            
+            if (password !== confirmPassword) {
+                alert('Parollar mos emas!');
+                return;
+            }
+            
+            if (users.some(u => u.email === email)) {
+                alert('Bu email allaqachon ro\'yxatdan o\'tgan!');
+                return;
+            }
+            
+            const newUser = { name, email, phone, password };
+            users.push(newUser);
+            localStorage.setItem('users', JSON.stringify(users));
+            
+            currentUser = newUser;
+            localStorage.setItem('currentUser', JSON.stringify(newUser));
+            
+            registerModal.style.display = 'none';
+            showDashboard();
+            updateUserInfo();
+            alert('Muvaffaqiyatli ro\'yxatdan o\'tildi!');
+        });
+
+        // Dashboard navigation
+        dashboardNavLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const target = link.getAttribute('data-target');
+                
+                // Update active link
+                dashboardNavLinks.forEach(l => l.classList.remove('active'));
+                link.classList.add('active');
+                
+                // Show target section
+                document.querySelectorAll('.dashboard-section').forEach(section => {
+                    section.classList.remove('active');
+                });
+                document.getElementById(target).classList.add('active');
+            });
+        });
+
+        // Close modal when clicking outside
+        window.addEventListener('click', (e) => {
+            if (e.target.classList.contains('modal')) {
+                e.target.style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
